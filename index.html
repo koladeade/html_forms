@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessible Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f7f7;
+      padding: 40px;
+    }
+
+    form {
+      background: #fff;
+      padding: 20px 25px;
+      border-radius: 10px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    input[type="checkbox"] {
+      width: auto;
+      margin-right: 10px;
+    }
+
+    small {
+      display: block;
+      margin-top: -10px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      color: #555;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+      border: none;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <form role="form" aria-labelledby="form-title">
+    <h1 id="form-title">Create Your Account</h1>
+
+    <label for="fullName">Full Name</label>
+    <input 
+      type="text" 
+      id="fullName" 
+      name="fullName" 
+      required 
+      aria-label="Full Name"
+      placeholder="Enter your full name"
+    >
+
+    <label for="email">Email Address</label>
+    <input 
+      type="email" 
+      id="email" 
+      name="email" 
+      required 
+      aria-label="Email Address"
+      placeholder="you@example.com"
+    >
+
+    <label for="password">Password</label>
+    <input 
+      type="password" 
+      id="password" 
+      name="password" 
+      required 
+      minlength="8"
+      pattern="(?=.*[A-Z])(?=.*\d).+"
+      aria-describedby="passwordHelp"
+      placeholder="Create a strong password"
+    >
+    <small id="passwordHelp">
+      Must be at least 8 characters, contain one uppercase letter and one number.
+    </small>
+
+    <div>
+      <input 
+        type="checkbox" 
+        id="terms" 
+        name="terms" 
+        required 
+        aria-labelledby="termsLabel"
+      >
+      <label id="termsLabel" for="terms">
+        I accept the terms and conditions
+      </label>
+    </div>
+
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>
